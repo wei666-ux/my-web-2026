@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>日本壽司</title>
+<style>
+:root {
+    --main: #ff6b6b;
+    --sub: #ff9f43;
+    --bg: #fdf6f0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial;
+    background: var(--bg);
+    line-height: 1.9;
+    color: #333;
+    overflow-x: hidden;
+    transition: .5s;
+}
+
+body.dark {
+    background: #111;
+    color: #eee;
+}
+
+/* ===== Hero 區塊 ===== */
+.hero {
+    height: 70vh;
+    background: linear-gradient(120deg, #ff9f43, #ff6b6b, #ffb88c, #ffc1a1);
+    background-size: 400% 400%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    animation: gradientMove 15s ease infinite;
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+}
+
+/* 漂浮微光效果 */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 70%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05), transparent 70%);
+    animation: glowMove 15s linear infinite;
+    z-index: 1;
+}
+
+/* Hero 卡片 */
+.hero-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 60px 80px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1s;
+    z-index: 2;
+}
+
+/* Hero 文字 */
+.hero-card h1 {
+    color: #fffce3; /* 亮色文字 */
+    font-size: 3.5em;
+    margin: 0;
+    text-shadow: 
+        0 2px 6px rgba(0,0,0,0.6),
+        0 4px 12px rgba(0,0,0,0.4),
+        0 0 15px rgba(255,255,255,0.3);
+}
+
+.hero-card p {
+    color: #fff9e6;
+    font-size: 1.6em;
+    margin-top: 12px;
+    text-shadow: 
+        0 2px 8px rgba(0,0,0,0.45),
+        0 0 10px rgba(255,255,255,0.2);
+}
+
+/* Emoji 飄動動畫 */
+.hero-card::before {
+    content: "🍣 🍱 🍣";
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2em;
+    animation: floatEmojis 3s ease-in-out infinite alternate;
+    opacity: 0.8;
+}
+
+@keyframes floatEmojis {
+    0% { transform: translate(-50%, 0); }
+    100% { transform: translate(-50%, -15px); }
+}
+
+/* 漸層動畫 */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 漂浮微光移動 */
+@keyframes glowMove {
+    0% { background-position: 0 0, 100% 100%; }
+    50% { background-position: 50% 50%, 50% 50%; }
+    100% { background-position: 0 0, 100% 100%; }
+}
+
+/* ===== Content 區塊 ===== */
+.content {
+    max-width: 900px;
+    margin: 80px auto;
+    background: white;
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 25px 50px rgba(0,0,0,.15);
+}
+
+body.dark .content {
+    background: #1c1c1c;
+}
+
+/* ===== Section 樣式 ===== */
+.section {
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1s;
+}
+
+.section h2 {
+    color: var(--main);
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    position: relative;
+}
+
+.section h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(to right, var(--main), var(--sub));
+    margin-top: 8px;
+    border-radius: 10px;
+}
+
+/* 各區塊 icon */
+.section:nth-of-type(1) h2::before { content: "🍣 "; }
+.section:nth-of-type(2) h2::before { content: "✨ "; }
+.section:nth-of-type(4) h2::before { content: "📜 "; }
+
+/* 文字區塊 */
+.section p {
+    font-size: 1.05em;
+    color: #555;
+    background: #fffaf6;
+    padding: 20px 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+body.dark .section p {
+    background: #222;
+    color: #ddd;
+}
+
+/* ===== 特色清單 ===== */
+.section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.section ul li {
+    position: relative;
+    background: #fffaf6;
+    margin-bottom: 15px;
+    padding: 15px 20px 15px 45px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    font-size: 1.05em;
+}
+
+.section ul li::before {
+    content: "✔";
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    color: var(--main);
+    font-weight: bold;
+}
+
+body.dark .section ul li {
+    background: #222;
+    color: #ddd;
+}
+
+/* ===== 食材標籤 ===== */
+.ingredients span {
+    display: inline-block;
+    background: var(--sub);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: .9em;
+}
+
+body.dark .ingredients span {
+    background: #444;
+}
+
+/* ===== 製作步驟卡片 ===== */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 40px;
+    margin-top: 30px;
+    position: relative;
+}
+
+.step {
+    position: relative;
+    background: linear-gradient(135deg,#ffffff,#fff4ec);
+    padding: 55px 25px 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.12);
+    transition: .4s ease;
+    animation: floatIn .8s ease both;
+}
+
+.step:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 45px rgba(0,0,0,.18);
+}
+
+.step::before {
+    content: attr(data-step);
+    position: absolute;
+    top: -18px;
+    left: 25px;
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg,var(--main),var(--sub));
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    z-index: 2;
+}
+
+.step::after {
+    content: "";
+    position: absolute;
+    top: 40px;
+    right: -40px;
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(to right,var(--main),transparent);
+}
+
+.step:last-child::after { display: none; }
+
+.step h3 {
+    margin: 0 0 12px;
+    color: var(--main);
+    font-size: 1.25em;
+}
+
+.step h3::before { content: "🍣"; margin-right: 8px; }
+
+.step p {
+    margin: 0;
+    color: #555;
+    font-size: .95em;
+    line-height: 1.7;
+}
+
+body.dark .step {
+    background: linear-gradient(135deg,#222,#2a2a2a);
+}
+
+body.dark .step p { color: #ddd; }
+
+/* 浮動進場動畫 */
+@keyframes floatIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:768px) {
+    .step::after { display: none; }
+}
+
+/* ===== 文化背景時間軸 ===== */
+.section.history {
+    position: relative;
+    padding-left: 50px;
+}
+
+.section.history::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--main), var(--sub));
+    border-radius: 2px;
+}
+
+.history-event {
+    position: relative;
+    background: linear-gradient(135deg,#fff,#fff8f2);
+    padding: 25px 25px 25px 40px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.12);
+}
+
+.history-event::before {
+    content: "⏳";
+    position: absolute;
+    left: -34px;
+    top: 25px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,var(--main),var(--sub));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9em;
+    box-shadow: 0 6px 15px rgba(0,0,0,.2);
+}
+
+body.dark .history-event {
+    background: linear-gradient(135deg,#222,#2a2a2a);
+    color: #ddd;
+}
+
+body.dark .section.history::before {
+    background: linear-gradient(to bottom, var(--sub), var(--main));
+}
+
+/* ===== 回首頁按鈕 ===== */
+.back {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,var(--main),var(--sub));
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+    box-shadow: 0 10px 25px rgba(0,0,0,.2);
+}
+
+.back:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.3);
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-card animate">
+        <h1>🍣 日本壽司</h1>
+        <p>精緻的日本料理藝術</p>
+    </div>
+</div>
+
+<div class="content">
+
+    <div class="section animate intro">
+        <h2>料理介紹</h2>
+        <p>
+            <strong>壽司</strong> 是日本最具代表性的料理之一，
+            以新鮮生魚片搭配酸甜平衡的醋飯，
+            講究食材原味、刀工與整體美感，
+            是結合職人精神與美學的料理藝術。
+        </p>
+    </div>
+
+    <div class="section animate">
+        <h2>特色</h2>
+        <ul>
+            <li>嚴選新鮮魚料，保留食材原始風味</li>
+            <li>醋飯比例精準，口感清爽不膩</li>
+            <li>重視擺盤與色彩搭配</li>
+        </ul>
+    </div>
+
+    <div class="section animate">
+        <h2>日本壽司做法</h2>
+
+        <h3>🧂 所需食材</h3>
+        <div class="ingredients">
+            <span>壽司米</span>
+            <span>壽司醋</span>
+            <span>鮭魚 / 鮪魚</span>
+            <span>海苔</span>
+            <span>芥末</span>
+        </div>
+
+        <h3 style="margin-top:40px">👨‍🍳 製作步驟（Step by Step）</h3>
+        <div class="steps">
+            <div class="step" data-step="1">
+                <h3>準備醋飯</h3>
+                <p>將白飯煮熟後趁熱拌入壽司醋，輕柔翻拌讓米飯均勻入味，放涼備用。</p>
+            </div>
+            <div class="step" data-step="2">
+                <h3>處理魚料</h3>
+                <p>選用新鮮鮭魚或鮪魚，順著紋理切成厚薄一致的魚片。</p>
+            </div>
+            <div class="step" data-step="3">
+                <h3>捏製壽司</h3>
+                <p>取適量醋飯輕捏成橢圓形，表面抹少量芥末後鋪上魚片。</p>
+            </div>
+            <div class="step" data-step="4">
+                <h3>完成享用</h3>
+                <p>擺盤完成後搭配醬油，即可享用正宗日式壽司。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section animate history">
+        <h2>文化背景</h2>
+        <div class="history-event">
+            <p>江戶時代，壽司最早是平民的街頭美食，用醃漬魚與米飯簡單結合。</p>
+        </div>
+        <div class="history-event">
+            <p>隨著技藝進步，壽司開始追求新鮮食材，出現握壽司（Nigiri Sushi）形式。</p>
+        </div>
+        <div class="history-event">
+            <p>現代壽司成為精緻料理藝術，融合擺盤美感、食材原味與文化精神，並風靡全球。</p>
+        </div>
+    </div>
+
+    <a class="back animate" href="index.html">← 回到首頁</a>
+
+</div>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if(e.isIntersecting){
+            e.target.style.opacity = 1;
+            e.target.style.transform = "translateY(0)";
+        }
+    })
+},{ threshold: .2 });
+
+document.querySelectorAll(".animate").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

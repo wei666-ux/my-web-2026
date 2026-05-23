@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>義大利燉飯</title>
+
+<style>
+:root{
+    --main:#ff6b6b;
+    --sub:#ff9f43;
+    --bg:#fdf6f0;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:"Segoe UI",Arial;
+    background:var(--bg);
+    line-height:1.9;
+    color:#333;
+    overflow-x:hidden;
+    transition:.5s;
+}
+body.dark{background:#111;color:#eee}
+
+/* ===== Hero ===== */
+.hero{
+    height:70vh;
+    background:linear-gradient(120deg,#ff9f43,#ff6b6b,#ffb88c,#ffc1a1);
+    background-size:400% 400%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    animation:gradientMove 15s ease infinite;
+    border-bottom-left-radius:60px;
+    border-bottom-right-radius:60px;
+}
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 20%,rgba(255,255,255,.08),transparent 70%),
+        radial-gradient(circle at 80% 80%,rgba(255,255,255,.05),transparent 70%);
+    animation:glowMove 15s linear infinite;
+    z-index:1;
+}
+.hero-card{
+    position:relative;
+    background:rgba(255,255,255,.25);
+    padding:60px 80px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s;
+    z-index:2;
+}
+.hero-card::before{
+    content:"🍲 🧀 🍚";
+    position:absolute;
+    top:-22px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:2em;
+    animation:floatEmojis 3s ease-in-out infinite alternate;
+}
+.hero-card h1{
+    color:#fffce3;
+    font-size:3.3em;
+    margin:0;
+    text-shadow:0 4px 12px rgba(0,0,0,.5);
+}
+.hero-card p{
+    color:#fff9e6;
+    font-size:1.5em;
+    margin-top:12px;
+}
+
+/* ===== Content ===== */
+.content{
+    max-width:900px;
+    margin:80px auto;
+    background:white;
+    padding:50px;
+    border-radius:25px;
+    box-shadow:0 25px 50px rgba(0,0,0,.15);
+}
+body.dark .content{background:#1c1c1c}
+
+/* ===== Section ===== */
+.section{
+    margin-bottom:60px;
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s;
+}
+.section h2{
+    color:var(--main);
+    margin-bottom:20px;
+    font-size:1.8em;
+}
+.section h2::after{
+    content:"";
+    display:block;
+    width:60px;
+    height:4px;
+    background:linear-gradient(to right,var(--main),var(--sub));
+    margin-top:8px;
+    border-radius:10px;
+}
+.section p{
+    background:#fffaf6;
+    padding:22px 26px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+body.dark .section p{background:#222;color:#ddd}
+
+/* ===== 特色 ===== */
+.section ul{list-style:none;padding:0}
+.section ul li{
+    background:#fffaf6;
+    margin-bottom:15px;
+    padding:15px 20px 15px 45px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    position:relative;
+}
+.section ul li::before{
+    content:"✔";
+    position:absolute;
+    left:18px;
+    color:var(--main);
+    font-weight:bold;
+}
+body.dark .section ul li{background:#222;color:#ddd}
+
+/* ===== 食材 ===== */
+.ingredients span{
+    display:inline-block;
+    background:var(--sub);
+    color:white;
+    padding:6px 14px;
+    border-radius:20px;
+    margin:5px;
+    font-size:.9em;
+}
+
+/* ===== Steps ===== */
+.steps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:40px;
+    margin-top:30px;
+}
+.step{
+    background:linear-gradient(135deg,#fff,#fff4ec);
+    padding:55px 25px 30px;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+    position:relative;
+}
+.step::before{
+    content:attr(data-step);
+    position:absolute;
+    top:-18px;
+    left:25px;
+    width:44px;
+    height:44px;
+    background:linear-gradient(135deg,var(--main),var(--sub));
+    color:white;
+    font-weight:bold;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.step h3{margin:0 0 12px;color:var(--main)}
+.step p{margin:0;font-size:.95em}
+
+/* ===== 歷史 ===== */
+.section.history{
+    position:relative;
+    padding-left:50px;
+}
+.section.history::before{
+    content:"";
+    position:absolute;
+    left:20px;
+    top:0;
+    bottom:0;
+    width:4px;
+    background:linear-gradient(to bottom,var(--main),var(--sub));
+}
+.history-event{
+    background:linear-gradient(135deg,#fff,#fff8f2);
+    padding:25px 25px 25px 40px;
+    border-radius:20px;
+    margin-bottom:40px;
+    position:relative;
+}
+.history-event::before{
+    content:"⏳";
+    position:absolute;
+    left:-34px;
+    top:25px;
+    width:28px;
+    height:28px;
+    background:linear-gradient(135deg,var(--main),var(--sub));
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* ===== Back ===== */
+.back{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 30px;
+    border-radius:30px;
+    background:linear-gradient(135deg,var(--main),var(--sub));
+    color:white;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+/* ===== Animations ===== */
+@keyframes gradientMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+@keyframes glowMove{
+    0%{background-position:0 0,100% 100%}
+    50%{background-position:50% 50%,50% 50%}
+    100%{background-position:0 0,100% 100%}
+}
+@keyframes floatEmojis{
+    from{transform:translate(-50%,0)}
+    to{transform:translate(-50%,-15px)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <div class="hero-card animate">
+        <h1>🍲 義大利燉飯</h1>
+        <p>濃郁滑順的義式經典米料理</p>
+    </div>
+</div>
+
+<div class="content">
+
+<div class="section animate">
+    <h2>料理介紹</h2>
+    <p>
+        <strong>義大利燉飯（Risotto）</strong> 是義大利北部經典料理，
+        以短米慢慢吸收高湯，形成濃郁滑順的口感，
+        常搭配起司、海鮮或菇類，是義式料理的靈魂之一。
+    </p>
+</div>
+
+<div class="section animate">
+    <h2>特色</h2>
+    <ul>
+        <li>米粒吸收高湯，口感濃郁滑順</li>
+        <li>可搭配海鮮、菇類或肉類</li>
+        <li>起司香氣濃厚</li>
+    </ul>
+</div>
+
+<div class="section animate">
+    <h2>常見食材</h2>
+    <div class="ingredients">
+        <span>義大利燉飯米</span>
+        <span>高湯</span>
+        <span>洋蔥</span>
+        <span>白酒</span>
+        <span>帕瑪森起司</span>
+        <span>奶油</span>
+    </div>
+
+    <h3 style="margin-top:40px">👨‍🍳 製作步驟</h3>
+    <div class="steps">
+        <div class="step" data-step="1">
+            <h3>炒香洋蔥</h3>
+            <p>以奶油炒香洋蔥，加入生米拌炒。</p>
+        </div>
+        <div class="step" data-step="2">
+            <h3>加入白酒</h3>
+            <p>倒入白酒煮至酒精揮發。</p>
+        </div>
+        <div class="step" data-step="3">
+            <h3>分次加湯</h3>
+            <p>慢慢加入高湯，不斷攪拌至米粒熟成。</p>
+        </div>
+        <div class="step" data-step="4">
+            <h3>拌入起司</h3>
+            <p>最後拌入起司與奶油，完成燉飯。</p>
+        </div>
+    </div>
+</div>
+
+<div class="section animate history">
+    <h2>文化背景</h2>
+    <div class="history-event">
+        <p>燉飯起源於義大利北部，以米食文化聞名。</p>
+    </div>
+    <div class="history-event">
+        <p>講究火候、攪拌與湯汁比例。</p>
+    </div>
+    <div class="history-event">
+        <p>象徵義大利人對食材與生活節奏的重視。</p>
+    </div>
+</div>
+
+<a class="back animate" href="index.html">← 回到首頁</a>
+
+</div>
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.style.opacity=1;
+            e.target.style.transform="translateY(0)";
+        }
+    });
+},{threshold:.2});
+document.querySelectorAll(".animate").forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>

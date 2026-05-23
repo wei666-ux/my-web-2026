@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>全球美食介紹｜Ultimate Edition</title>
+
+<style>
+:root{
+    --main:#ff6b6b;
+    --sub:#ff9f43;
+    --bg:#fdf6f0;
+}
+*{box-sizing:border-box}
+
+/* ===== Body ===== */
+body{
+    margin:0;
+    font-family:"Segoe UI",Arial;
+    background:var(--bg);
+    transition:.5s;
+    color:#333;
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* ===== Header ===== */
+header{
+    min-height:45vh;
+    padding:60px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+    overflow:hidden;
+    border-radius:0 0 80px 80px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.25);
+
+    background:linear-gradient(135deg,#ff9f43dd,#ff6b6bdd,#ffb88cdd);
+    background-size:400% 400%;
+    animation:headerMove 12s ease infinite;
+}
+
+@keyframes headerMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Header 紋理 */
+header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("https://www.transparenttextures.com/patterns/food.png");
+    opacity:0.12;
+    mix-blend-mode:overlay;
+    z-index:0;
+}
+
+/* Hero Glass */
+.hero-inner{
+    position:relative;
+    z-index:2;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.14);
+    padding:28px 55px;
+    border-radius:22px;
+    box-shadow:0 6px 28px rgba(0,0,0,0.22);
+}
+header h1{
+    font-size:2.5em;
+    letter-spacing:3px;
+    margin:0 0 10px;
+}
+header p{
+    opacity:.95;
+    font-size:1.1em;
+}
+
+/* ===== 控制列 ===== */
+.controls{
+    position:sticky;
+    top:10px;
+    z-index:99;
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,.35);
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    padding:12px 18px;
+    border-radius:50px;
+    margin:20px auto;
+    max-width:1100px;
+    box-shadow:0 6px 25px rgba(0,0,0,0.2);
+}
+input,select,button{
+    padding:10px 18px;
+    border:none;
+    border-radius:25px;
+    font-size:1em;
+}
+button{cursor:pointer}
+
+/* ===== 卡片 ===== */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:40px 15px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+.card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:15px;
+    padding:20px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+    transform:translateY(60px);
+    opacity:0;
+    transition:transform .8s ease-out,opacity .8s ease-out,box-shadow .3s ease;
+    cursor:pointer;
+    text-decoration:none;
+    color:inherit;
+}
+.card.show{
+    transform:translateY(0);
+    opacity:1;
+}
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:20px;
+}
+.card h2{color:var(--main);margin:0}
+.card p{margin:5px 0;color:#555;}
+.card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 25px 50px rgba(0,0,0,.3);
+}
+
+/* ===== 粒子特效 ===== */
+.particle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:rgba(255,255,255,.6);
+    pointer-events:none;
+    animation:particleMove 6s linear infinite;
+}
+@keyframes particleMove{
+    0%{transform:translateY(0) scale(.8);}
+    100%{transform:translateY(-120vh) scale(1.2);}
+}
+
+/* ===== Footer ===== */
+footer{
+    text-align:center;
+    padding:40px;
+    background:#000;
+    color:white;
+}
+
+/* ===== 深色模式 ===== */
+body.dark{
+    background:#111;
+    color:#eee;
+}
+body.dark header{
+    background:linear-gradient(135deg,#ff9f43aa,#ff6b6baa,#ffb88caa);
+    box-shadow:0 12px 35px rgba(255,255,255,0.12);
+}
+body.dark .controls{
+    background:rgba(0,0,0,.45);
+    color:white;
+}
+body.dark .card{
+    background:rgba(255,255,255,0.08);
+    box-shadow:0 15px 40px rgba(255,255,255,.15);
+}
+body.dark footer{
+    background:#000;
+    color:#fff;
+}
+
+/* ===== 手機 ===== */
+@media(max-width:800px){
+    header{min-height:40vh;padding:40px 15px;}
+    header h1{font-size:1.8em;}
+    .controls{flex-direction:column;gap:10px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="hero-inner">
+        <h1>🌍 全球美食介紹</h1>
+        <p>了解每一道料理背後的故事與傳統</p>
+    </div>
+</header>
+
+<div class="controls">
+    <input id="search" placeholder="搜尋美食">
+    <select id="filter">
+        <option value="all">全部國家</option>
+        <option value="日本">日本</option>
+        <option value="巴西">巴西</option>
+        <option value="義大利">義大利</option>
+        <option value="台灣">台灣</option>
+        <option value="韓國">韓國</option>
+    </select>
+    <button onclick="toggleDark()">🌙 深色</button>
+</div>
+
+<div class="container" id="foods">
+
+    <a class="card" href="sushi.html" data-name="壽司" data-country="日本">
+        <img src="../TCCMcpmL3y2W9dnPvTIT0J1BNn4VWOn1JNEQtAtg.jpg">
+        <h2>壽司 Sushi</h2>
+        <p>日本代表料理，清爽又精緻。</p>
+    </a>
+
+    <a class="card" href="brazil_bbq.html" data-name="巴西燒烤" data-country="巴西">
+        <img src="../巴西燒烤.jpg">
+        <h2>巴西燒烤</h2>
+        <p>炭火直烤，肉汁爆發。</p>
+    </a>
+
+    <a class="card" href="risotto.html" data-name="義大利燉飯" data-country="義大利">
+        <img src="../義大利燉飯.jpg">
+        <h2>義大利燉飯</h2>
+        <p>濃郁滑順的經典米料理。</p>
+    </a>
+
+    <a class="card" href="beef_noodle.html" data-name="牛肉麵" data-country="台灣">
+        <img src="../台灣牛肉麵.jpg">
+        <h2>牛肉麵</h2>
+        <p>湯頭濃郁、牛肉軟嫩。</p>
+    </a>
+
+    <a class="card" href="army_stew.html" data-name="部隊鍋" data-country="韓國">
+        <img src="../韓國部隊鍋.jpg">
+        <h2>韓國部隊鍋</h2>
+        <p>泡麵、香腸、年糕與辣湯的經典韓式鍋物。</p>
+    </a>
+
+</div>
+
+<footer>
+    © 2025 Ultimate Food Website
+</footer>
+
+<script>
+/* 深色模式 */
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+
+/* 搜尋 + 篩選 */
+function filterFoods(){
+    let k=search.value;
+    let c=filter.value;
+    document.querySelectorAll(".card").forEach(card=>{
+        let ok=card.dataset.name.includes(k)&&(c==="all"||card.dataset.country===c);
+        card.style.display=ok?"flex":"none";
+    });
+}
+search.onkeyup=filterFoods;
+filter.onchange=filterFoods;
+
+/* 卡片進場動畫 */
+const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting)e.target.classList.add("show");
+    });
+},{threshold:.2});
+document.querySelectorAll(".card").forEach(c=>io.observe(c));
+
+/* 粒子生成 */
+for(let i=0;i<35;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"vw";
+    p.style.bottom="-20px";
+    p.style.animationDuration=3+Math.random()*4+"s";
+    document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
